@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTAM Decoder | Professional Aviation Tool</title>
+    <meta name="description" content="Professional ICAO NOTAM decoder tool for aviation professionals">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>ICAO NOTAM Decoder</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <form method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="notam_input">Enter NOTAM (ICAO 5-letter format)</label>
+                    <textarea 
+                        class="form-control" 
+                        id="notam_input" 
+                        name="notam_input" 
+                        placeholder="Paste your NOTAM here..."
+                        required
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn">Decode NOTAM</button>
+            </form>
+
+            {% if decoded_text %}
+            <div class="decoded">
+                <div class="decoded-header">
+                    <span class="success-indicator"></span>
+                    <span class="decoded-title">Decoded NOTAM</span>
+                </div>
+                <div class="decoded-content">
+                    {{ decoded_text }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>
